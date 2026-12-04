@@ -31,6 +31,7 @@ stonecutter {
             "26.1.2",
             "26.2",
             "26.3",
+            "26.4-rc-1",
         )
         versions(*supportedVersions)
         vcsVersion = supportedVersions.last()

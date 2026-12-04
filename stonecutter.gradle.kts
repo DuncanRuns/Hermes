@@ -3,7 +3,7 @@ plugins {
     id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT" apply false
 }
 
-stonecutter active "26.3"
+stonecutter active "26.4-rc-1"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {

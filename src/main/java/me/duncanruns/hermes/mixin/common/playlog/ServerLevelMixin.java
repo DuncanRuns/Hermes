@@ -12,7 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ServerLevelMixin extends Level {
     @SuppressWarnings("all")
     protected ServerLevelMixin() {
-        super(null, null, null, null, false, false, 0, 0);
+        //? if <=26.3 {
+        /*super(null, null, null, null, false, false, 0, 0);
+        *///?} else {
+        super(null, null, null, null, false, 0);
+        //?}
     }
 
     @Inject(method = "save", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerChunkCache;save(Z)V"))

@@ -3,14 +3,15 @@ package me.duncanruns.hermes.playlog;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import me.duncanruns.hermes.util.Util;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -55,9 +56,17 @@ public class StructureTracker {
         structReg.forEach(structureRaw -> {
             ResourceKey<Structure> feature = structReg.getResourceKey(structureRaw).orElseThrow(() -> new RuntimeException("Structure from registry doesn't have a key!?"));
             String structureName = Objects.requireNonNull(structReg.getKey(structureRaw)).toString();
-            if (!structureManager.getStructureWithPieceAt(blockPos, e -> e.is(feature)).isValid()) return;
+            if (!isValid(structureManager.getStructureWithPieceAt(blockPos, e -> e.is(feature)))) return;
             structures.add(structureName);
         });
         return structures;
+    }
+
+    private static boolean isValid(StructureStart start) {
+        //? if <=26.3 {
+        /*return start.isValid();
+         *///?} else {
+        return start != null;
+        //?}
     }
 }
